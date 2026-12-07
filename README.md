@@ -8,6 +8,11 @@
 
 ThreadSpire (`tsp`) is a Phase 1 Go CLI console for managing security tool modules, sessions, and local output artifacts.
 
+## Disclaimer
+  
+ThreadSpire is intended for authorized security testing and educational use only. Run modules only against systems you own or have explicit permission to test.
+You are responsible for complying with applicable laws and for any actions performed by external tools invoked through this console.
+
 **Author:** Alkhalifi Zikri Hady  
 **GitHub:** https://github.com/AlkhHady  
 **Version:** 1.0.0
