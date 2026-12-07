@@ -1,5 +1,6 @@
+<div align="center">
 ![ThreadSpire Logo](assets/logo.png)<br>
-
+</div>
 
 # ThreadSpire
 
