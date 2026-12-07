@@ -1,0 +1,42 @@
+{
+  "id": "shells/msfvenom",
+  "name": "Msfvenom",
+  "category": "shells",
+  "description": "Generate shell payloads with msfvenom.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "msfvenom",
+  "args": [
+    "-p",
+    "{PAYLOAD}",
+    "-f",
+    "{FORMAT}",
+    "-o",
+    "{OUTPUT}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": [
+    {
+      "name": "PAYLOAD",
+      "description": "Payload name (ex: linux/x64/shell_reverse_tcp).",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "FORMAT",
+      "description": "Output format (ex: elf, exe, raw, py).",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "OUTPUT",
+      "description": "Output file path for the generated payload.",
+      "type": "path",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

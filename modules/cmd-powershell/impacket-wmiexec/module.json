@@ -1,0 +1,31 @@
+{
+  "id": "cmd-powershell/impacket-wmiexec",
+  "name": "Impacket WMIExec",
+  "category": "cmd-powershell",
+  "description": "Execute a remote Windows command or PowerShell one liner via WMI.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "impacket-wmiexec",
+  "args": [
+    "{TARGET}",
+    "{COMMAND}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": [
+    {
+      "name": "TARGET",
+      "description": "Impacket target specification ([[domain/]user[:password]@]host).",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "COMMAND",
+      "description": "Command to execute on the target host.",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

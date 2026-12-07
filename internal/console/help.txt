@@ -1,0 +1,38 @@
+[Usages]
+
+Tool Commands
+
+general
+            help : [list implemented commands]
+            version : [show version of tool]
+            clear : [clear terminal]
+            exit : [close terminal]
+            status : [show status and current working directory]
+            config : [report framework configuration]
+            cd [path] : [change working directory]
+
+module
+            catalog : [list registered modules]
+            search <name|id|category> : [search registered modules]
+            inspect <id> : [show module details]
+            select <id> : [select an implemented module by ID]
+            deselect : [clear selected module]
+            categories : [list module categories]
+            configure : [show options for selected module]
+            set <name> <value> : [set module option]
+            unset <name> : [clear module option and restore default]
+            reset : [reset module options and raw arguments]
+            arguments [arg ...] : [set or show raw argument tokens]
+            validate : [validate options, conflicts, and raw arguments]
+            execute : [start selected module in a new session]
+            sessions : [list session IDs, modules, and statuses]
+            session info <id> : [show metadata for one session]
+            session logs <id> : [show captured output for one session]
+            session stop <id> : [cancel a running session and wait for completion]
+            activity : [summarize session counts by status]
+            results : [list persisted execution results]
+            result inspect <id> : [show result metadata]
+            artifacts : [list stored output artifacts]
+            artifact inspect <id> : [show artifact metadata for a specific ID]
+            export result <id> <path> : [export result metadata as JSON]
+            export artifact <id> <path> : [export raw artifact bytes]

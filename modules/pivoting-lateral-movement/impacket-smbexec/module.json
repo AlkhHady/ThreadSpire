@@ -1,0 +1,23 @@
+{
+  "id": "pivoting-lateral-movement/impacket-smbexec",
+  "name": "Impacket SMBExec",
+  "category": "pivoting-lateral-movement",
+  "description": "Run Impacket smbexec against a remote Windows host.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "impacket-smbexec",
+  "args": [
+    "{TARGET}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 300,
+  "options": [
+    {
+      "name": "TARGET",
+      "description": "Impacket target specification ([[domain/]user[:password]@]host).",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

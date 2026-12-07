@@ -1,0 +1,32 @@
+{
+  "id": "enumeration/ffuf",
+  "name": "FFUF",
+  "category": "enumeration",
+  "description": "enumeration system especially for website such as enum directory, file, subdomain",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "ffuf",
+  "args": [
+    "-u",
+    "{URL}",
+    "-w",
+    "{WORDLIST}"
+  ],
+  "append_raw_arguments": true,
+  "options": [
+    {
+      "name": "URL",
+      "description": "target url. include placeholder while entering the url. (http://threadspire.com/FUZZ)",
+      "type": "string",
+      "required": true,
+      "layer": "standard"
+    },
+    {
+      "name": "WORDLIST",
+      "description": "path to wordlists that will be use",
+      "type": "path",
+      "required": true,
+      "layer": "standard"
+    }
+  ]
+}

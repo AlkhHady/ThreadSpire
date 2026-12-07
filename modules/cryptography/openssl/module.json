@@ -1,0 +1,23 @@
+{
+  "id": "cryptography/openssl",
+  "name": "OpenSSL",
+  "category": "cryptography",
+  "description": "Run OpenSSL cryptographic operations, certificate checks, and digests.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "openssl",
+  "args": [
+    "{SUBCOMMAND}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 60,
+  "options": [
+    {
+      "name": "SUBCOMMAND",
+      "description": "OpenSSL subcommand to run (for example dgst, enc, x509, rand).",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+![ThreadSpire Logo](assets/logo.png)<br>
+
+
+# ThreadSpire
+
+ThreadSpire (`tsp`) is a Phase 1 Go CLI console for managing security tool modules, sessions, and local output artifacts.
+
+**Author:** Alkhalifi Zikri Hady  
+**GitHub:** https://github.com/AlkhHady  
+**Version:** 1.0.0
+
+## Build and run
+
+```sh
+go build -buildvcs=false -o threadspire ./cmd/threadspire
+./threadspire
+```
+
+If startup output or storage initialization fails, the process exits with a nonzero status.
+
+## Commands
+
+General:
+- `help`: list implemented commands.
+- `version`: show the application version.
+- `clear`: clear the terminal.
+- `exit`: close the console.
+- `status`: show console readiness, working directory, and selected module.
+- `config`: report framework configuration status (not implemented yet).
+- `cd [path]`: change working directory (defaults to home directory when omitted).
+
+Modules and options:
+- `catalog`: list registered modules.
+- `search <name|id|category>`: search registered modules.
+- `inspect <module-id>`: show module metadata and status.
+- `select <module-id>`: select a module with `implemented` status and update the prompt to `tsp[<module-id>]>`.
+- `deselect`: clear the selected module and return to `tsp>`.
+- `categories`: list the 15 module categories and module counts.
+- `configure`: show standard and advanced options for the selected module.
+- `set <name> <value>`: validate and set an option on the selected module.
+- `unset <name>`: clear an option value and restore its default.
+- `reset`: reset configured options and raw arguments for the selected module.
+- `arguments [arg ...]`: set raw argument tokens, or print current tokens.
+- `validate`: validate required options, types, bounds, conflicts, and raw arguments.
+- `execute`: start the selected module in a new background session.
+
+Sessions, results, and artifacts:
+- `sessions`: list session IDs, modules, statuses, and start times.
+- `session info <id>`: show metadata and summary for one session.
+- `session logs <id>`: print captured output for one session.
+- `session stop <id>`: cancel a running session and wait for completion.
+- `activity`: summarize session counts by status.
+- `results`: list persisted execution results.
+- `result inspect <id>`: show result metadata and artifact locations.
+- `artifacts`: list stored output artifacts.
+- `artifact inspect <id>`: show artifact metadata and path.
+- `export result <id> <path>`: export result metadata as JSON without overwriting existing files.
+- `export artifact <id> <path>`: export raw artifact bytes without overwriting existing files.
+
+## Project layout
+
+```text
+cmd/threadspire/        CLI entrypoint
+internal/console/       readline loop, banner, parser, command dispatch, native shell
+internal/module/        registry, option validation, manifest loader, command/HTTP runtime
+internal/session/       session lifecycle, output cap, secret redactor
+internal/storage/       persistent JSON results and raw artifacts
+modules/                manifest-based modules (<category>/<submodule>/module.json)
+docs/                   module configuration guide and project roadmap
+```
+
+## Modules
+
+Module IDs follow `category/submodule` (for example `password-attacks/john`) and load at startup from `modules/` (override with `THREADSPIRE_MODULES`). Registered statuses are `implemented`, `experimental`, and `unavailable`; only `implemented` modules can be selected.
+
+The 15 registered categories are:
+
+| ID | Category | Slug |
+| --- | --- | --- |
+| 01 | Recon | `recon` |
+| 02 | Enumeration | `enumeration` |
+| 03 | Vulnerability Analysis | `vulnerability-analysis` |
+| 04 | Web App | `web-app` |
+| 05 | Exploitation | `exploitation` |
+| 06 | Password Attacks | `password-attacks` |
+| 07 | PrivEsc | `privesc` |
+| 08 | Active Directory | `active-directory` |
+| 09 | Pivoting-Lateral Movement | `pivoting-lateral-movement` |
+| 10 | Reporting-Templates | `reporting-templates` |
+| 11 | Shells | `shells` |
+| 12 | CMD-PowerShell | `cmd-powershell` |
+| 13 | Network Analysis | `network-analysis` |
+| 14 | Cryptography | `cryptography` |
+| 15 | Social Engineering | `social-engineering` |
+
+
+## Execution, storage, and native shell
+
+- **Option isolation**: option values and raw arguments are isolated per module. Values marked `sensitive` display as `[redacted]` in `configure`, session logs, summaries, and error text.
+- **Session execution**: `execute` runs modules asynchronously with sequential IDs (`S000001`, ...). Output is capped at 256 KiB per session. Command modules invoke `exec.CommandContext` with separate argv (no shell); HTTP modules support GET/POST with verified TLS, same-host redirects, and a 256 KiB body limit.
+- **Persistence**: finished sessions write results (`R-<hex>.json`) and non-empty artifacts (`A-<hex>.json` and `A-<hex>.log`) under the user config directory:
+  - Linux: `$XDG_CONFIG_HOME/threadspire` or `~/.config/threadspire`
+  - macOS: `~/Library/Application Support/threadspire`
+  - Windows: `%AppData%\threadspire`
+  Directories use mode `0700` and files use `0600` on Unix systems, written via same-directory temp files and no-replace links.
+- **Native shell**: unrecognized commands pass straight to `$SHELL -c` (Unix) or `%COMSPEC% /C` (Windows). `cd` updates the console's own working directory.
+- **Terminal rendering**: artwork from `internal/console/banner.ans` keeps ANSI colors on truecolor terminals and strips escapes otherwise. Prompt (`#E5484D`) and metadata colors respect `NO_COLOR`, `TERM=dumb`, and redirected output. Tab completion is not implemented yet.
+
+## Development checks
+
+```sh
+gofmt -w cmd internal
+go test -race ./...
+go vet ./...
+```
+
+See [docs/roadmap.md](docs/roadmap.md) for the planned Phase 2 visual workspace architecture.

@@ -1,0 +1,13 @@
+{
+  "id": "privesc/pspy",
+  "name": "pspy",
+  "category": "privesc",
+  "description": "Monitor Linux processes without root privileges using pspy.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "pspy",
+  "args": [],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": []
+}

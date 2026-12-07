@@ -1,0 +1,32 @@
+{
+  "id": "reporting-templates/pandoc",
+  "name": "Pandoc",
+  "category": "reporting-templates",
+  "description": "Convert report templates between Markdown, HTML, PDF, and DOCX with pandoc.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "pandoc",
+  "args": [
+    "{INPUT}",
+    "-o",
+    "{OUTPUT}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": [
+    {
+      "name": "INPUT",
+      "description": "Path to source report or template file.",
+      "type": "path",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "OUTPUT",
+      "description": "Output file path (ex: report.pdf or report.html).",
+      "type": "path",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

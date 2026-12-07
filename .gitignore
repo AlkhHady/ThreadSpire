@@ -1,0 +1,9 @@
+/threadspire
+/threadspire.exe
+/results/
+/artifacts/
+/about/
+*.log
+.env
+.env.*
+!.env.example

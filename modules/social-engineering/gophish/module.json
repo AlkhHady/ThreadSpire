@@ -1,0 +1,13 @@
+{
+  "id": "social-engineering/gophish",
+  "name": "GoPhish",
+  "category": "social-engineering",
+  "description": "Start the GoPhish server in a managed background session.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "gophish",
+  "args": [],
+  "append_raw_arguments": true,
+  "timeout_seconds": 3600,
+  "options": []
+}

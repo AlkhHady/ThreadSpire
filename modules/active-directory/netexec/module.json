@@ -1,0 +1,33 @@
+{
+  "id": "active-directory/netexec",
+  "name": "NetExec",
+  "category": "active-directory",
+  "description": "Enumerate and test Active Directory services using NetExec.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "nxc",
+  "args": [
+    "{PROTOCOL}",
+    "{TARGET}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 300,
+  "options": [
+    {
+      "name": "PROTOCOL",
+      "description": "Protocol module to run (smb, ldap, winrm, rdp, ssh, mssql, wmi, ftp).",
+      "type": "enum",
+      "layer": "standard",
+      "values": ["smb", "ldap", "winrm", "rdp", "ssh", "mssql", "wmi", "ftp"],
+      "default": "smb",
+      "required": false
+    },
+    {
+      "name": "TARGET",
+      "description": "Target IP address, CIDR range, or hostname.",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

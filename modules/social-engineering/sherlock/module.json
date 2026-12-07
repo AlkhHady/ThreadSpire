@@ -1,0 +1,23 @@
+{
+  "id": "social-engineering/sherlock",
+  "name": "Sherlock",
+  "category": "social-engineering",
+  "description": "Search for a username across public websites with Sherlock.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "sherlock",
+  "args": [
+    "{USERNAME}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 300,
+  "options": [
+    {
+      "name": "USERNAME",
+      "description": "Username to look up across supported sites.",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}

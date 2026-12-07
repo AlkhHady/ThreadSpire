@@ -1,0 +1,30 @@
+{
+  "id": "password-attacks/john",
+  "name": "John",
+  "category": "password-attacks",
+  "description": "Cracking password with john the ripper",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "john",
+  "args": [
+    "--wordlist={WORDLIST}",
+    "{HASH_FILE}"
+  ],
+  "append_raw_arguments": true,
+  "options": [
+    {
+      "name": "HASH_FILE",
+      "description": "path hash file",
+      "type": "path",
+      "required": true,
+      "layer": "standard"
+    },
+    {
+      "name": "WORDLIST",
+      "description": "path wordlists that will be use",
+      "type": "path",
+      "required": true,
+      "layer": "standard"
+    }
+  ]
+}

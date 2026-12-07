@@ -1,0 +1,42 @@
+{
+  "id": "password-attacks/hashcat",
+  "name": "Hashcat",
+  "category": "password-attacks",
+  "description": "Crack password hashes using Hashcat.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "hashcat",
+  "args": [
+    "-m",
+    "{HASH_MODE}",
+    "{HASH_FILE}",
+    "{WORDLIST}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 600,
+  "options": [
+    {
+      "name": "HASH_FILE",
+      "description": "Path to file containing target hashes.",
+      "type": "path",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "WORDLIST",
+      "description": "Path to wordlist file.",
+      "type": "path",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "HASH_MODE",
+      "description": "Hashcat hash type code (for example 0 for MD5, 1000 for NTLM).",
+      "type": "integer",
+      "layer": "standard",
+      "min": 0,
+      "default": "0",
+      "required": false
+    }
+  ]
+}

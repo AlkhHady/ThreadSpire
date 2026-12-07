@@ -1,0 +1,36 @@
+{
+  "id": "network-analysis/tcpdump",
+  "name": "Tcpdump",
+  "category": "network-analysis",
+  "description": "Capture network packets on an interface with tcpdump.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "tcpdump",
+  "args": [
+    "-i",
+    "{INTERFACE}",
+    "-c",
+    "{COUNT}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": [
+    {
+      "name": "INTERFACE",
+      "description": "Network interface to capture from (ex: eth0, tun0, or any).",
+      "type": "string",
+      "layer": "standard",
+      "default": "any",
+      "required": false
+    },
+    {
+      "name": "COUNT",
+      "description": "Number of packets to capture before exiting.",
+      "type": "integer",
+      "layer": "standard",
+      "min": 1,
+      "default": "20",
+      "required": false
+    }
+  ]
+}

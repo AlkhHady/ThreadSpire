@@ -1,0 +1,54 @@
+{
+  "id": "recon/nmap",
+  "name": "Nmap",
+  "category": "recon",
+  "description": "Scan network hosts, open ports, and services using Nmap.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "nmap",
+  "args": [
+    "{SCAN_TYPE}",
+    "-T{TIMING}",
+    "{TARGET}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 120,
+  "options": [
+    {
+      "name": "TARGET",
+      "description": "Target IP address, CIDR range, or hostname.",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    },
+    {
+      "name": "SCAN_TYPE",
+      "description": "Nmap scan technique (-sT, -sS, -sV, -sU, -sn).",
+      "type": "enum",
+      "layer": "standard",
+      "values": ["-sT", "-sS", "-sV", "-sU", "-sn"],
+      "default": "-sT",
+      "required": false
+    },
+    {
+      "name": "TIMING",
+      "description": "Timing template level from 0 (paranoid) to 5 (insane).",
+      "type": "integer",
+      "layer": "standard",
+      "min": 0,
+      "max": 5,
+      "default": "3",
+      "required": false
+    },
+    {
+      "name": "TIMEOUT",
+      "description": "Execution timeout in seconds (1-3600).",
+      "type": "integer",
+      "layer": "advanced",
+      "min": 1,
+      "max": 3600,
+      "default": "120",
+      "required": false
+    }
+  ]
+}

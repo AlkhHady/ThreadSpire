@@ -1,0 +1,24 @@
+{
+  "id": "web-app/nikto",
+  "name": "Nikto",
+  "category": "web-app",
+  "description": "Scan web servers for known vulnerabilities and misconfigurations using Nikto.",
+  "status": "implemented",
+  "kind": "command",
+  "executable": "nikto",
+  "args": [
+    "-h",
+    "{TARGET}"
+  ],
+  "append_raw_arguments": true,
+  "timeout_seconds": 300,
+  "options": [
+    {
+      "name": "TARGET",
+      "description": "Target host or URL to scan.",
+      "type": "string",
+      "layer": "standard",
+      "required": true
+    }
+  ]
+}
