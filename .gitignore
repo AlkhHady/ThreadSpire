@@ -2,7 +2,8 @@
 /threadspire.exe
 /results/
 /artifacts/
-/about/
+/tools/blender/
+/tmp/
 *.log
 .env
 .env.*

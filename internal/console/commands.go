@@ -16,6 +16,7 @@ import (
 	"threadspire/internal/module"
 	"threadspire/internal/session"
 	"threadspire/internal/storage"
+	"threadspire/internal/visualization"
 )
 
 //go:embed help.txt
@@ -24,31 +25,39 @@ var helpText string
 type commandHandler func([]string) error
 
 type Console struct {
-	in       io.Reader
-	out      io.Writer
-	errOut   io.Writer
-	done     bool
-	handlers map[string]commandHandler
-	native   func(context.Context, string) error
-	registry *module.Registry
-	sessions *session.Manager
-	storage  *storage.Store
+	in         io.Reader
+	out        io.Writer
+	errOut     io.Writer
+	done       bool
+	handlers   map[string]commandHandler
+	native     func(context.Context, string) error
+	registry   *module.Registry
+	sessions   *session.Manager
+	storage    *storage.Store
+	viewerURL  string
+	viewerStop func() error
+	events     *visualization.Hub
 }
 
 func newConsole(in io.Reader, out, errOut io.Writer, store *storage.Store) *Console {
 	if in == nil {
 		in = os.Stdin
 	}
+	events := visualization.NewHub()
+	sessions := session.NewManager(store)
+	sessions.SetEventHub(events)
 	c := &Console{
 		in:       in,
 		out:      out,
 		errOut:   errOut,
 		registry: module.NewRegistry(),
-		sessions: session.NewManager(store),
+		sessions: sessions,
 		storage:  store,
+		events:   events,
 	}
 	c.handlers = map[string]commandHandler{
 		"help":             c.help,
+		"viewer":           c.openViewer,
 		"version":          c.version,
 		"clear":            c.clear,
 		"exit":             c.exit,

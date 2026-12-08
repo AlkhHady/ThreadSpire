@@ -6,7 +6,7 @@
 
 # ThreadSpire
 
-ThreadSpire (`tsp`) is a Phase 1 Go CLI console for managing security tool modules, sessions, and local output artifacts.
+ThreadSpire (`tsp`) is a Go CLI console for managing security tool modules, sessions, local output artifacts, and a 3D operations viewer.
 
 ## Disclaimer
   
@@ -26,6 +26,16 @@ go build -buildvcs=false -o threadspire ./cmd/threadspire
 
 If startup output or storage initialization fails, the process exits with a nonzero status.
 
+## 3D workspace
+
+Run `viewer` from the CLI to open the local operations room. The editable Blender scene is `assets/3d/threadspire/ThreadSpire_MainRoom.blend`; the viewer loads `internal/viewer/static/models/ThreadSpire_MainRoom.glb`.
+
+Rebuild the scene and model exports with Blender 5.3 installed on `PATH`:
+
+```sh
+blender -b --python scripts/3d/build_threadspire.py
+```
+
 ## Commands
 
 General:
@@ -35,6 +45,7 @@ General:
 - `exit`: close the console.
 - `status`: show console readiness, working directory, and selected module.
 - `config`: report framework configuration status (not implemented yet).
+- `viewer`: open the local 3D operations room.
 - `cd [path]`: change working directory (defaults to home directory when omitted).
 
 Modules and options:
@@ -70,11 +81,15 @@ Sessions, results, and artifacts:
 ```text
 cmd/threadspire/        CLI entrypoint
 internal/console/       readline loop, banner, parser, command dispatch, native shell
+internal/viewer/        embedded 3D viewer, GLB assets, local HTTP and SSE server
+internal/visualization/ event contract, chain mapping, subscriber hub
 internal/module/        registry, option validation, manifest loader, command/HTTP runtime
 internal/session/       session lifecycle, output cap, secret redactor
 internal/storage/       persistent JSON results and raw artifacts
-modules/                manifest-based modules (<category>/<submodule>/module.json)
-docs/                   module configuration guide and project roadmap
+assets/3d/              editable room scene and chain model exports
+scripts/3d/             Blender scene builder
+modules/                manifest based modules (<category>/<submodule>/module.json)
+docs/                   module configuration guide
 ```
 
 ## Modules
@@ -121,5 +136,3 @@ gofmt -w cmd internal
 go test -race ./...
 go vet ./...
 ```
-
-See [docs/roadmap.md](docs/roadmap.md) for the planned Phase 2 visual workspace architecture.

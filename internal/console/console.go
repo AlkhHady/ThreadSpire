@@ -39,6 +39,7 @@ func Run(in io.Reader, out io.Writer) error {
 	}
 	c := newConsole(in, out, os.Stderr, store)
 	defer c.sessions.Close()
+	defer c.closeViewer()
 
 	if err := module.LoadDir(c.registry, module.DefaultDir()); err != nil {
 		return err

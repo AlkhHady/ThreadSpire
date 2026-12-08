@@ -167,7 +167,7 @@ func TestDispatchAndNative(t *testing.T) {
 		}
 		help := out.String()
 		for _, cmd := range []string{
-			"help", "version", "clear", "exit", "status", "config", "cd",
+			"help", "viewer", "version", "clear", "exit", "status", "config", "cd",
 			"catalog", "search", "inspect", "select", "deselect", "categories",
 			"configure", "set", "unset", "reset", "arguments", "validate", "execute",
 			"sessions", "activity", "session info", "session logs", "session stop",

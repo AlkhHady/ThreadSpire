@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>ThreadSpire 3D Workspace</title>
+    <link rel="stylesheet" href="./viewer.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./viewer.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">ThreadSpire / 3D</p>
+        <h1>Operations room</h1>
+        <p class="intro">Inspect the facility from any angle.</p>
+      </header>
+
+      <section class="viewer" aria-label="Interactive 3D operations room">
+        <canvas id="scene" tabindex="0" aria-label="3D ThreadSpire room. Drag to rotate; use arrow keys to pan."></canvas>
+        <div id="loading" class="loading" role="status" aria-live="polite">
+          <span id="loading-text">Loading room…</span>
+        </div>
+        <div id="failure" class="failure" role="alert" hidden>
+          <p id="failure-text">The room could not be loaded.</p>
+          <button id="retry" type="button">Try again</button>
+        </div>
+        <noscript>The 3D room needs JavaScript enabled.</noscript>
+      </section>
+
+      <div class="viewer-tools">
+        <p class="controls-hint">Drag to rotate · Scroll to zoom · Right-drag to pan · Focus the view and use arrow keys to pan</p>
+        <button id="pause-motion" type="button" aria-pressed="false" disabled>Pause activity</button>
+      </div>
+      <p id="event-connection" class="event-connection" role="status" aria-live="polite">Connecting to local Phase 1 events…</p>
+
+      <details id="demo" class="demo" hidden>
+        <summary>Test robot movement</summary>
+        <div class="demo-controls">
+          <label for="demo-chain">Chain</label>
+          <select id="demo-chain">
+            <option value="01">01 · Recon</option><option value="02">02 · Enumeration</option>
+            <option value="03">03 · Vulnerability Analysis</option><option value="04">04 · Web App</option>
+            <option value="05">05 · Exploitation</option><option value="06">06 · Password Attacks</option>
+            <option value="07">07 · PrivEsc</option><option value="08">08 · Active Directory</option>
+            <option value="09">09 · Pivoting-Lateral Movement</option><option value="10">10 · Reporting-Templates</option>
+            <option value="11">11 · Shells</option><option value="12">12 · CMD-PowerShell</option>
+            <option value="13">13 · Network Analysis</option><option value="14">14 · Cryptography</option>
+            <option value="15">15 · Social Engineering</option>
+          </select>
+          <button type="button" data-event="module.started">Start</button>
+          <button type="button" data-event="module.progress">Progress</button>
+          <button type="button" data-event="module.completed">Complete</button>
+          <button type="button" data-event="module.failed">Fail</button>
+          <button type="button" data-event="module.cancelled">Cancel</button>
+          <span id="demo-state" role="status" aria-live="polite">Idle · control</span>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

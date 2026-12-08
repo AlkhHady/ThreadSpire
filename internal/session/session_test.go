@@ -2,14 +2,17 @@ package session
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"strings"
 	"testing"
+	"time"
 
 	"threadspire/internal/module"
 	"threadspire/internal/storage"
+	"threadspire/internal/visualization"
 )
 
 type execFunc func(context.Context, module.Config, io.Writer, io.Writer) error
@@ -134,5 +137,100 @@ func TestSessionRedactionAndCap(t *testing.T) {
 	}
 	if !strings.Contains(buf.String(), "[output truncated]") || len(buf.String()) > LogLimit+len("\n[output truncated]\n") {
 		t.Fatalf("cap failed: len=%d", len(buf.String()))
+	}
+}
+
+func TestVisualizationEventsFollowSessionLifecycle(t *testing.T) {
+	hub := visualization.NewHub()
+	mgr := NewManager(nil)
+	mgr.SetEventHub(hub)
+	defer mgr.Close()
+	_, stream, stop := hub.Subscribe(0, false)
+	defer stop()
+
+	entered := make(chan struct{}, 1)
+	mod := module.Module{
+		ID: "web-app/nikto", Name: "Web Scan", Category: "web-app", Description: "Lifecycle fixture.",
+		Status: module.StatusImplemented,
+		Executor: execFunc(func(ctx context.Context, _ module.Config, stdout, _ io.Writer) error {
+			entered <- struct{}{}
+			fmt.Fprintln(stdout, "private output must not enter the event")
+			<-ctx.Done()
+			return ctx.Err()
+		}),
+	}
+	run, err := mgr.Start(mod, module.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if run.ModuleID != mod.ID || run.StartTime.IsZero() {
+		t.Fatalf("started session = %#v", run)
+	}
+	started := <-stream
+	if started.Type != visualization.Started || started.RunID != run.ID || started.ModuleID != mod.ID || started.ChainID != "04" {
+		t.Fatalf("started event = %#v", started)
+	}
+	<-entered
+	if _, err := mgr.Stop(run.ID); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case finished := <-stream:
+		if finished.Type != visualization.Cancelled || finished.Metadata.Status != "cancelled" || !finished.Timestamp.After(started.Timestamp) {
+			t.Fatalf("terminal event = %#v", finished)
+		}
+		encoded, err := json.Marshal(finished)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(encoded), "private output") {
+			t.Fatalf("raw output leaked to event: %s", encoded)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("cancel event was not published")
+	}
+
+	for _, test := range []struct {
+		moduleID string
+		kind     string
+		status   string
+		fail     bool
+	}{
+		{moduleID: "recon/nmap", kind: visualization.Completed, status: "completed"},
+		{moduleID: "cryptography/openssl", kind: visualization.Failed, status: "failed", fail: true},
+	} {
+		category, _, _ := strings.Cut(test.moduleID, "/")
+		mod := module.Module{
+			ID: test.moduleID, Name: "Lifecycle", Category: category, Description: "Lifecycle fixture.",
+			Status: module.StatusImplemented,
+			Executor: execFunc(func(context.Context, module.Config, io.Writer, io.Writer) error {
+				if test.fail {
+					return errors.New("private failure detail")
+				}
+				return nil
+			}),
+		}
+		run, err := mgr.Start(mod, module.Config{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if started := <-stream; started.Type != visualization.Started || started.RunID != run.ID {
+			t.Fatalf("started event = %#v", started)
+		}
+		if _, err := mgr.Wait(run.ID); err != nil {
+			t.Fatal(err)
+		}
+		select {
+		case finished := <-stream:
+			if finished.Type != test.kind || finished.Metadata.Status != test.status {
+				t.Fatalf("terminal event = %#v, want %s/%s", finished, test.kind, test.status)
+			}
+			encoded, err := json.Marshal(finished)
+			if err != nil || strings.Contains(string(encoded), "private failure detail") {
+				t.Fatalf("failure data leaked: %s, %v", encoded, err)
+			}
+		case <-time.After(time.Second):
+			t.Fatalf("%s event was not published", test.kind)
+		}
 	}
 }

@@ -4,6 +4,7 @@ Tool Commands
 
 general
             help : [list implemented commands]
+            viewer : [open the local Phase 2 3D viewer]
             version : [show version of tool]
             clear : [clear terminal]
             exit : [close terminal]

@@ -13,6 +13,7 @@ import (
 
 	"threadspire/internal/module"
 	"threadspire/internal/storage"
+	"threadspire/internal/visualization"
 )
 
 const LogLimit = 256 * 1024
@@ -59,6 +60,13 @@ type Manager struct {
 	closed    bool
 	closeOnce sync.Once
 	Store     *storage.Store
+	events    *visualization.Hub
+}
+
+func (m *Manager) SetEventHub(hub *visualization.Hub) {
+	m.mu.Lock()
+	m.events = hub
+	m.mu.Unlock()
 }
 
 func NewManager(store *storage.Store) *Manager {
@@ -92,8 +100,12 @@ func (m *Manager) Start(mod module.Module, cfg module.Config) (Session, error) {
 	red := newRedactor(ent.logs, module.SensitiveValues(mod, cfg))
 	started := cloneSession(ent.Session)
 	m.sessions[id] = ent
+	events := m.events
 	m.mu.Unlock()
 
+	if event, ok := visualization.NewEvent(id, mod.ID, visualization.Started, string(StatusRunning), started.StartTime); ok && events != nil {
+		events.Publish(event)
+	}
 	go m.run(ctx, ent, mod, cfg, red)
 	return started, nil
 }
@@ -180,7 +192,18 @@ func (m *Manager) run(ctx context.Context, ent *entry, mod module.Module, cfg mo
 	ent.Session = finished
 	ent.cancel()
 	close(ent.done)
+	events := m.events
 	m.mu.Unlock()
+
+	kind := visualization.Failed
+	if finished.Status == StatusCompleted {
+		kind = visualization.Completed
+	} else if finished.Status == StatusCancelled {
+		kind = visualization.Cancelled
+	}
+	if event, ok := visualization.NewEvent(finished.ID, finished.ModuleID, kind, string(finished.Status), finished.EndTime); ok && events != nil {
+		events.Publish(event)
+	}
 }
 
 func (m *Manager) List() []Session {
