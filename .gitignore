@@ -4,6 +4,7 @@
 /artifacts/
 /tools/blender/
 /tmp/
+/DesignV*/
 *.log
 .env
 .env.*
